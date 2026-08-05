@@ -56,9 +56,14 @@
      once the client supplies them — just extend the `pages` array below. */
   var flipbookRoot = document.querySelector("[data-flipbook]");
   if (flipbookRoot) {
+    /* Image base path — window.drtinamcmechenAssets is localized by functions.php
+       (drtinamcmechen_assets()) to the theme's actual assets/images URL. The
+       "./assets/images/" fallback keeps this file working if it's ever loaded
+       outside WordPress (e.g. the phase-1 static preview harness). */
+    var imgBase = (window.drtinamcmechenAssets && window.drtinamcmechenAssets.imagesUrl) || "./assets/images/";
     var pages = [
-      { src: "./assets/images/chapter-preview-foreword.jpg", alt: "Foreword" },
-      { src: "./assets/images/chapter-preview-chapter-1.jpg", alt: "Chapter 1" }
+      { src: imgBase + "chapter-preview-foreword.jpg", alt: "Foreword" },
+      { src: imgBase + "chapter-preview-chapter-1.jpg", alt: "Chapter 1" }
       // Additional pages go here once supplied by the client.
     ];
     var totalPages = parseInt(flipbookRoot.getAttribute("data-total-pages"), 10) || pages.length;

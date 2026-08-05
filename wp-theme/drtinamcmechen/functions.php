@@ -77,6 +77,18 @@ function drtinamcmechen_assets() {
 		$theme_version,
 		true
 	);
+
+	// The chapter-preview flipbook (assets/js/main.js) builds image URLs at
+	// runtime rather than reading them from markup — it needs the theme's
+	// actual images URL, which only PHP can know. Localize it as a small
+	// inline script rather than hardcoding a path in the JS file.
+	wp_add_inline_script(
+		'drtinamcmechen-main',
+		'window.drtinamcmechenAssets = ' . wp_json_encode(
+			array( 'imagesUrl' => get_theme_file_uri( 'assets/images/' ) )
+		) . ';',
+		'before'
+	);
 }
 add_action( 'wp_enqueue_scripts', 'drtinamcmechen_assets' );
 
