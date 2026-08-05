@@ -1,0 +1,14 @@
+{
+  "name": "drtinamcmechen-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static rebuild of the Dr. Tina McMechen author/advocate website — phase 1 of the WordPress migration.",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/main.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/main.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

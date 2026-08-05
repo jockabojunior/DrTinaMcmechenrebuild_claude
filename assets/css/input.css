@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+  Design tokens recovered from the live production build's compiled CSS
+  (assets/css/index-FoYyUVUi.css in the original export) and from the
+  Tailwind utility classes present throughout the captured DOM.
+  These are the site's actual approved brand colors/typography — not
+  redesigned or guessed.
+*/
+@theme {
+  --color-navy: #13294B;
+  --color-gold: #C5A880;
+  --color-beige: #EFE7DC;
+  --color-charcoal: #2B2B2B;
+  --color-muted-gray: #8A8580;
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-body: "Barlow", "Epilogue", sans-serif;
+  --font-script: "Alex Brush", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #EFE7DC;
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Shared "content needed" placeholder marker — used anywhere the source
+     snapshot did not contain final copy (see CONTENT-TODO.md). Intentionally
+     visible rather than hidden in a comment, so it can't be missed before launch. */
+  .content-todo {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #92400e;
+    background-color: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 4px;
+  }
+}
