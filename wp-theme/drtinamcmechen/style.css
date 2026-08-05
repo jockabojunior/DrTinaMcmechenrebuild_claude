@@ -1,0 +1,22 @@
+/*
+Theme Name: Dr. Tina McMechen
+Theme URI: https://drtinamcmechen.com
+Author: Steveo / Alliedsvcs
+Description: Custom block theme for Dr. Tina McMechen — author, speaker, and caregiver advocate. Rebuilt from the client's approved live site (originally a React/Vite SPA) as part of a WordPress migration. Visual design and copy are preserved from the approved source; only the implementation changed.
+Version: 0.1.0
+Requires at least: 6.4
+Requires PHP: 7.4
+Tested up to: 6.6
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: drtinamcmechen
+
+This is a block theme. Global styles and design tokens (color palette, type
+scale, spacing) live in theme.json, mirrored from the site's actual Tailwind
+CSS build (see /assets/css and the CSS extraction strategy note in
+functions.php) so the block editor's native controls match the brand exactly.
+Anything not expressible through core blocks/theme.json (the mega-menu,
+FAQ accordion, chapter-preview flipbook, book "Learn More" modal, testimonial
+carousel) is enqueued as plain JS — see assets/js/main.js — ported directly
+from the phase-1 static rebuild with no framework dependency.
+*/

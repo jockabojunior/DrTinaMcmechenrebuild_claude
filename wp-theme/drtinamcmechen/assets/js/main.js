@@ -1,0 +1,195 @@
+/**
+ * Dr. Tina McMechen site — front-end behavior for the static rebuild.
+ *
+ * This intentionally rebuilds equivalent user-facing behavior for the
+ * interactive widgets found in the original React build (mobile menu,
+ * FAQ accordion, chapter-preview flipbook, form handling). None of this
+ * was ported from the original minified bundle — there was no readable
+ * source to port from (see the migration assessment) — it's a fresh,
+ * behaviorally-equivalent implementation in plain JS with no dependencies.
+ */
+(function () {
+  "use strict";
+
+  /* ---------- Mobile nav toggle ---------- */
+  var menuToggle = document.getElementById("mobile-menu-toggle");
+  var mobileMenu = document.getElementById("mobile-menu");
+
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", function () {
+      var isOpen = mobileMenu.classList.contains("flex");
+      mobileMenu.classList.toggle("hidden", isOpen);
+      mobileMenu.classList.toggle("flex", !isOpen);
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    });
+
+    // Close the mobile menu after a nav link is tapped.
+    mobileMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileMenu.classList.add("hidden");
+        mobileMenu.classList.remove("flex");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll(".faq-trigger").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var panel = trigger.nextElementSibling;
+      var expanded = trigger.getAttribute("aria-expanded") === "true";
+
+      trigger.setAttribute("aria-expanded", String(!expanded));
+      if (panel) {
+        panel.classList.toggle("hidden", expanded);
+      }
+      var chevron = trigger.querySelector(".faq-chevron");
+      if (chevron) {
+        chevron.style.transform = expanded ? "" : "rotate(180deg)";
+      }
+    });
+  });
+
+  /* ---------- Free chapter preview (flipbook) ----------
+     Source only contained 2 of 8 page images ("Foreword" and "Chapter 1"),
+     see CONTENT-TODO.md #3. This wiring is ready for the remaining pages
+     once the client supplies them — just extend the `pages` array below. */
+  var flipbookRoot = document.querySelector("[data-flipbook]");
+  if (flipbookRoot) {
+    var pages = [
+      { src: "./assets/images/chapter-preview-foreword.jpg", alt: "Foreword" },
+      { src: "./assets/images/chapter-preview-chapter-1.jpg", alt: "Chapter 1" }
+      // Additional pages go here once supplied by the client.
+    ];
+    var totalPages = parseInt(flipbookRoot.getAttribute("data-total-pages"), 10) || pages.length;
+    var totalSpreads = parseInt(flipbookRoot.getAttribute("data-total-spreads"), 10) || Math.ceil(totalPages / 2);
+    var currentIndex = 0;
+
+    var img = flipbookRoot.querySelector("#page-img-1");
+    var prevBtn = flipbookRoot.querySelector("#prev-page-btn");
+    var nextBtn = flipbookRoot.querySelector("#next-page-btn");
+    var spreadLabel = flipbookRoot.querySelector("[data-spread-label]");
+    var pageLabel = flipbookRoot.querySelector("[data-page-label]");
+
+    function render() {
+      var page = pages[currentIndex];
+      if (img && page) {
+        img.src = page.src;
+        img.alt = page.alt;
+      }
+      if (spreadLabel) {
+        var spreadNum = Math.floor(currentIndex / 2) + 1;
+        spreadLabel.textContent = "Spread " + spreadNum + " of " + totalSpreads + " (Pages " + (currentIndex * 1 + 1) + "-" + Math.min(currentIndex + 2, totalPages) + ")";
+      }
+      if (pageLabel) {
+        pageLabel.textContent = "Page " + (currentIndex + 1) + " of " + totalPages;
+      }
+      if (prevBtn) prevBtn.disabled = currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentIndex >= pages.length - 1;
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          render();
+        }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        if (currentIndex < pages.length - 1) {
+          currentIndex += 1;
+          render();
+        }
+      });
+    }
+    render();
+  }
+
+  /* ---------- Forms ----------
+     No backend is wired up in this static build. The original site posted
+     directly to Supabase with no email notification (see CONTENT-TODO.md #6
+     and the migration assessment). On WordPress this becomes WPForms/CF7
+     with real notifications — for now, submissions are intercepted so the
+     static site doesn't silently send data nowhere or throw a 404. */
+  document.querySelectorAll("form[data-form]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = form.getAttribute("data-form");
+      // Dev-facing detail stays in the console; visitors see a normal, friendly
+      // confirmation instead. No backend is wired up yet in this static preview
+      // — see CONTENT-TODO.md #6 for the real WPForms/CF7 wiring plan.
+      // eslint-disable-next-line no-console
+      console.info("[" + name + " form] placeholder submit — see CONTENT-TODO.md #6");
+      var notice = document.createElement("p");
+      notice.className = "mt-3 text-xs font-sans font-semibold text-navy bg-gold/10 border border-gold/30 rounded px-3 py-2";
+      notice.textContent = name === "newsletter"
+        ? "Thanks for signing up! (Preview only — this isn't sending anywhere yet.)"
+        : "Thanks for reaching out! (Preview only — this isn't sending anywhere yet.)";
+      form.appendChild(notice);
+    });
+  });
+
+  /* ---------- Modals (e.g. book "Learn More") ---------- */
+  document.querySelectorAll("[data-open-modal]").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var modal = document.getElementById(trigger.getAttribute("data-open-modal"));
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+      }
+    });
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(function (closer) {
+    closer.addEventListener("click", function () {
+      var modal = closer.closest('[role="dialog"]');
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      }
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach(function (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      });
+    }
+  });
+
+  /* ---------- Testimonial carousel ---------- */
+  var carousel = document.querySelector("[data-carousel]");
+  if (carousel) {
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll(".testimonial-slide"));
+    var dotsWrap = document.querySelector("[data-carousel-dots]");
+    var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.querySelectorAll("[data-carousel-dot]")) : [];
+    var activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("hidden", i !== activeSlide);
+      });
+      dots.forEach(function (dot, i) {
+        var isActive = i === activeSlide;
+        dot.classList.toggle("w-8", isActive);
+        dot.classList.toggle("bg-gold", isActive);
+        dot.classList.toggle("w-1.5", !isActive);
+        dot.classList.toggle("bg-gold/30", !isActive);
+      });
+    }
+
+    var prevBtn = document.querySelector("[data-carousel-prev]");
+    var nextBtn = document.querySelector("[data-carousel-next]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { showSlide(activeSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showSlide(activeSlide + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { showSlide(i); });
+    });
+  }
+})();

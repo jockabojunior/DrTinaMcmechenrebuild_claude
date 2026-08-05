@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="20" fill="#13294B"/>
+  <path d="M30 95C42.5 90 55 75 62.5 55C66.25 45 68.75 32.5 70 20C55 25 42.5 37.5 35 55C30 67.5 28.75 82.5 30 95Z" fill="url(#feather-gold)"/>
+  <path d="M30 95C33.75 91.25 40 85 45 77.5C50 70 52.5 62.5 53.75 55" stroke="#FAF8F5" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M30 95C37.5 87.5 47.5 75 52.5 60C55 52.5 56.25 42.5 56.25 32.5C47.5 37.5 40 45 35 55C31.25 62.5 30 72.5 30 95Z" fill="url(#feather-gold-dark)" opacity="0.85"/>
+  <path d="M30 95C35 95 62.5 95 85 72.5C92.5 65 96.25 55 97.5 45C85 47.5 72.5 52.5 62.5 60C52.5 67.5 42.5 77.5 30 95Z" fill="url(#feather-gold-light)" opacity="0.5"/>
+  <path d="M26 100C28.5 97.5 32.5 92.5 35 85" stroke="#C5A880" stroke-width="2" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="feather-gold" x1="30" y1="95" x2="70" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9C7E55"/><stop offset="50%" stop-color="#C5A880"/><stop offset="100%" stop-color="#E2C9A1"/></linearGradient>
+    <linearGradient id="feather-gold-dark" x1="30" y1="95" x2="56" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7C6035"/><stop offset="100%" stop-color="#C5A880"/></linearGradient>
+    <linearGradient id="feather-gold-light" x1="30" y1="95" x2="97" y2="45" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C5A880"/><stop offset="100%" stop-color="#F5E6CE"/></linearGradient>
+  </defs>
+</svg>
