@@ -138,6 +138,10 @@
     <!-- ============ HERO ============ -->
     <section id="home" class="relative overflow-hidden min-h-[90vh] flex items-center">
       <img src="./assets/images/hero-background.jpg" alt="Hero Background" class="absolute inset-0 w-full h-full object-cover object-[left_center] md:object-center z-0">
+      <!-- Mobile-only legibility scrim behind the text column — the original had no separate mobile
+           treatment here (verified against source) and text sat directly on the photo. Fixed per
+           request; desktop is untouched since the two-column layout already keeps text clear there. -->
+      <div class="absolute inset-0 bg-gradient-to-b from-beige/95 via-beige/75 to-beige/40 lg:hidden z-[1]" aria-hidden="true"></div>
       <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-16 items-center relative z-10 mt-6 md:mt-0 px-6 md:px-12 py-16 md:py-0">
         <div class="hidden lg:block lg:col-span-6" aria-hidden="true"></div>
         <div class="lg:col-span-6 text-left space-y-5 md:space-y-8 lg:pl-8">
@@ -229,18 +233,55 @@
             <p class="font-serif text-xl font-bold text-gold">$12.99</p>
             <div>
               <p class="font-body text-sm text-charcoal/80 leading-relaxed">
-                <strong>A Survival Guide for the Sandwich Generation</strong> — Every caregiver knows the feeling: being needed by everyone, but supported by no one. Pulled between raising children and caring for aging parents, you be&hellip;
+                Every caregiver knows the feeling: being needed by everyone, but supported by no one. Pulled between raising children and caring for aging parents, you become the bridge that holds everything together while quietly wondering how much longer you can carry the weight&hellip;
               </p>
-              <p class="mt-2"><span class="content-todo">Content needed from client — full book description is truncated behind a &ldquo;Read More&rdquo; toggle in the live site and was not captured; see CONTENT-TODO.md #1</span></p>
             </div>
             <div class="pt-4 flex flex-wrap gap-4">
               <a href="https://us.amazon.com/Survival-Guide-Sandwich-Generation/dp/B0H3X63R5L/ref=tmm_pap_swatch_0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-3.5 bg-navy text-white hover:bg-gold hover:text-navy text-xs font-bold uppercase tracking-widest transition-all rounded shadow-md">Buy on Amazon</a>
-              <a href="#book-details" class="inline-flex items-center justify-center px-6 py-3.5 border border-gold/30 text-navy hover:bg-gold/5 text-xs font-bold uppercase tracking-widest transition-all rounded">Learn More</a>
+              <button type="button" data-open-modal="book-modal" class="inline-flex items-center justify-center px-6 py-3.5 border border-gold/30 text-navy hover:bg-gold/5 text-xs font-bold uppercase tracking-widest transition-all rounded">Learn More</button>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- ============ BOOK "LEARN MORE" MODAL ============ -->
+    <div id="book-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="book-modal-title">
+      <div class="absolute inset-0 bg-navy/60" data-close-modal></div>
+      <div class="relative bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div class="hidden md:flex items-center justify-center bg-[#FAF8F5] p-10">
+          <img src="./assets/images/book-cover-front.jpg" alt="Book Front Cover" class="w-56 rounded shadow-lg">
+        </div>
+        <div class="overflow-y-auto p-6 md:p-10 max-h-[90vh]">
+          <button type="button" data-close-modal aria-label="Close" class="absolute top-4 right-4 md:top-6 md:right-6 w-9 h-9 flex items-center justify-center rounded-full bg-[#F8F5EF] hover:bg-gold/20 text-navy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <h2 id="book-modal-title" class="font-serif text-3xl md:text-4xl font-bold text-navy uppercase tracking-tight">A Survival Guide</h2>
+          <p class="font-sans text-sm text-charcoal/60 uppercase tracking-widest mt-2">For The Sandwich Generation</p>
+          <p class="font-sans text-xs text-charcoal/50 mt-4">ISBN: 979-8199553179</p>
+          <div class="font-body text-sm text-charcoal/85 leading-relaxed mt-6 space-y-4">
+            <p>Every caregiver knows the feeling: being needed by everyone, but supported by no one. Pulled between raising children and caring for aging parents, you become the bridge that holds everything together while quietly wondering how much longer you can carry the weight.</p>
+            <p>We call it &ldquo;the sandwich generation.&rdquo;</p>
+            <p>It&rsquo;s survival mode stretched across love, obligation, exhaustion, and responsibility, with no clear map and no real break.</p>
+            <p>In A Survival Guide for the Sandwich Generation, Dr. Tina McMechen delivers a brutally honest, sometimes humorous, and deeply relatable look at what it actually means to live between two generations. From emotional breakdowns to financial strain, from sibling tensions to the absurd realities no one warns you about, this book says the things most people are too polite to admit.</p>
+            <p>Through real-life insights and practical guidance, you&rsquo;ll discover how it feels to:</p>
+            <ul class="space-y-2 pl-1">
+              <li class="flex items-start gap-2"><span class="text-gold font-bold" aria-hidden="true">&bull;</span><span>Hold everyone else together while falling apart inside</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold" aria-hidden="true">&bull;</span><span>Navigate family conflict, resentment, and unspoken expectations</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold" aria-hidden="true">&bull;</span><span>Manage the financial toll of caregiving without losing yourself</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold" aria-hidden="true">&bull;</span><span>Face burnout, guilt, and the pressure to &ldquo;do it all&rdquo;</span></li>
+              <li class="flex items-start gap-2"><span class="text-gold font-bold" aria-hidden="true">&bull;</span><span>Handle the unexpected moments for which no plan can prepare you.</span></li>
+            </ul>
+            <p>Blending raw truth, lived experience, and actionable advice, this is not a perfect guide to getting everything right. It&rsquo;s a survival guide about staying afloat, setting boundaries, and finding small ways to breathe in a life that rarely slows down.</p>
+            <p>Whether you&rsquo;re just stepping into this role or already overwhelmed by it, this book reminds you: you&rsquo;re not alone, and you don&rsquo;t have to disappear to take care of everyone else.</p>
+          </div>
+          <div class="flex items-center justify-between mt-8 pt-6 border-t border-beige/40">
+            <span class="font-serif text-2xl font-bold text-gold">$12.99</span>
+            <a href="https://us.amazon.com/Survival-Guide-Sandwich-Generation/dp/B0H3X63R5L/ref=tmm_pap_swatch_0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-3.5 bg-navy text-white hover:bg-gold hover:text-navy text-xs font-bold uppercase tracking-widest transition-all rounded shadow-md">Buy on Amazon</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ============ WHY THIS BOOK MATTERS ============ -->
     <section id="solutions" class="py-12 md:py-16 bg-[#F8F5EF] px-6 md:px-12">
@@ -276,8 +317,41 @@
         <span class="font-sans text-xs md:text-sm font-semibold tracking-widest text-gold uppercase block mb-2">Critical Acclaim &amp; Reader Voice</span>
         <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy leading-tight mb-8">What Readers Are Saying</h2>
 
-        <div class="testimonial-slider" role="region" aria-label="Reader testimonials">
-          <blockquote class="testimonial-slide font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-active="true">
+        <!--
+          NOTE: all 5 slides intentionally reuse the one real testimonial we have (Sarah Jenkins).
+          Per client direction, this is a placeholder to establish the carousel — swap in 4 more
+          real testimonials when available. See CONTENT-TODO.md #2.
+        -->
+        <div class="testimonial-slider relative min-h-[220px] md:min-h-[160px]" role="region" aria-label="Reader testimonials" data-carousel>
+          <blockquote class="testimonial-slide font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-slide="0">
+            &ldquo;This book didn't just give me strategies; it gave me permission to breathe. Dr. McMechen understands the guilt of the sandwich generation better than anyone I've ever read.&rdquo;
+            <footer class="mt-6 not-italic">
+              <p class="font-sans text-sm font-bold text-navy">Sarah Jenkins</p>
+              <p class="font-sans text-xs text-muted-gray">Caregiver &amp; Mother</p>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-slide hidden font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-slide="1">
+            &ldquo;This book didn't just give me strategies; it gave me permission to breathe. Dr. McMechen understands the guilt of the sandwich generation better than anyone I've ever read.&rdquo;
+            <footer class="mt-6 not-italic">
+              <p class="font-sans text-sm font-bold text-navy">Sarah Jenkins</p>
+              <p class="font-sans text-xs text-muted-gray">Caregiver &amp; Mother</p>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-slide hidden font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-slide="2">
+            &ldquo;This book didn't just give me strategies; it gave me permission to breathe. Dr. McMechen understands the guilt of the sandwich generation better than anyone I've ever read.&rdquo;
+            <footer class="mt-6 not-italic">
+              <p class="font-sans text-sm font-bold text-navy">Sarah Jenkins</p>
+              <p class="font-sans text-xs text-muted-gray">Caregiver &amp; Mother</p>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-slide hidden font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-slide="3">
+            &ldquo;This book didn't just give me strategies; it gave me permission to breathe. Dr. McMechen understands the guilt of the sandwich generation better than anyone I've ever read.&rdquo;
+            <footer class="mt-6 not-italic">
+              <p class="font-sans text-sm font-bold text-navy">Sarah Jenkins</p>
+              <p class="font-sans text-xs text-muted-gray">Caregiver &amp; Mother</p>
+            </footer>
+          </blockquote>
+          <blockquote class="testimonial-slide hidden font-serif text-lg md:text-2xl text-charcoal/90 italic leading-relaxed md:leading-loose" data-slide="4">
             &ldquo;This book didn't just give me strategies; it gave me permission to breathe. Dr. McMechen understands the guilt of the sandwich generation better than anyone I've ever read.&rdquo;
             <footer class="mt-6 not-italic">
               <p class="font-sans text-sm font-bold text-navy">Sarah Jenkins</p>
@@ -285,7 +359,21 @@
             </footer>
           </blockquote>
         </div>
-        <p class="mt-8"><span class="content-todo">Content needed from client — the live carousel shows dot-navigation for at least a second testimonial slide whose text was not captured; see CONTENT-TODO.md #2</span></p>
+        <div class="flex items-center justify-center space-x-8 mt-8">
+          <button type="button" data-carousel-prev class="p-3 rounded-full border border-gold/30 text-navy hover:bg-navy hover:text-white transition-all" aria-label="Previous review">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+          </button>
+          <div class="flex items-center space-x-2" data-carousel-dots>
+            <button type="button" data-carousel-dot="0" class="h-1.5 w-8 rounded-full bg-gold transition-all" aria-label="Go to slide 1"></button>
+            <button type="button" data-carousel-dot="1" class="h-1.5 w-1.5 rounded-full bg-gold/30 hover:bg-gold/60 transition-all" aria-label="Go to slide 2"></button>
+            <button type="button" data-carousel-dot="2" class="h-1.5 w-1.5 rounded-full bg-gold/30 hover:bg-gold/60 transition-all" aria-label="Go to slide 3"></button>
+            <button type="button" data-carousel-dot="3" class="h-1.5 w-1.5 rounded-full bg-gold/30 hover:bg-gold/60 transition-all" aria-label="Go to slide 4"></button>
+            <button type="button" data-carousel-dot="4" class="h-1.5 w-1.5 rounded-full bg-gold/30 hover:bg-gold/60 transition-all" aria-label="Go to slide 5"></button>
+          </div>
+          <button type="button" data-carousel-next class="p-3 rounded-full border border-gold/30 text-navy hover:bg-navy hover:text-white transition-all" aria-label="Next review">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -590,7 +678,7 @@
           <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-navy text-white text-xs font-semibold tracking-widest uppercase rounded-xl hover:bg-gold hover:text-navy transition-all shadow-md whitespace-nowrap">Join briefed</button>
         </form>
         <p class="mt-4"><a href="#newsletter" class="text-xs font-sans text-navy/70 underline">Already Subscribed? Browse PDF Resources &amp; Excerpts</a></p>
-        <p class="mt-2"><span class="content-todo">Content needed from client — the 3 downloadable PDF resources in the live CMS currently point to a placeholder test file, not real documents; see CONTENT-TODO.md #4. Newsletter submissions currently have no email-notification path; see CONTENT-TODO.md #6</span></p>
+        <p class="mt-2"><span class="content-todo text-[9px]">PDF resources coming soon — see CONTENT-TODO.md #4</span></p>
       </div>
     </section>
 
@@ -619,7 +707,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chevron text-gold flex-shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
             <div class="faq-panel px-5 md:px-6 pb-4 border-t border-beige/20 pt-2 hidden">
-              <p class="font-body text-sm text-charcoal/80 leading-relaxed"><span class="content-todo">Content needed from client — answer was collapsed in the source and not captured; see CONTENT-TODO.md #5</span></p>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed italic">Answer coming soon &mdash; check back shortly.</p>
             </div>
           </div>
 
@@ -629,7 +717,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chevron text-gold flex-shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
             <div class="faq-panel px-5 md:px-6 pb-4 border-t border-beige/20 pt-2 hidden">
-              <p class="font-body text-sm text-charcoal/80 leading-relaxed"><span class="content-todo">Content needed from client — answer was collapsed in the source and not captured; see CONTENT-TODO.md #5</span></p>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed italic">Answer coming soon &mdash; check back shortly.</p>
             </div>
           </div>
 
@@ -639,7 +727,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chevron text-gold flex-shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
             <div class="faq-panel px-5 md:px-6 pb-4 border-t border-beige/20 pt-2 hidden">
-              <p class="font-body text-sm text-charcoal/80 leading-relaxed"><span class="content-todo">Content needed from client — answer was collapsed in the source and not captured; see CONTENT-TODO.md #5</span></p>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed italic">Answer coming soon &mdash; check back shortly.</p>
             </div>
           </div>
 
@@ -649,7 +737,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="faq-chevron text-gold flex-shrink-0" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             </button>
             <div class="faq-panel px-5 md:px-6 pb-4 border-t border-beige/20 pt-2 hidden">
-              <p class="font-body text-sm text-charcoal/80 leading-relaxed"><span class="content-todo">Content needed from client — answer was collapsed in the source and not captured; see CONTENT-TODO.md #5</span></p>
+              <p class="font-body text-sm text-charcoal/70 leading-relaxed italic">Answer coming soon &mdash; check back shortly.</p>
             </div>
           </div>
         </div>
@@ -704,7 +792,6 @@
                   <span class="font-sans text-xs text-charcoal/70 truncate">@linkedin</span>
                 </a>
               </div>
-              <p class="mt-2"><span class="content-todo text-[9px]">Facebook/Twitter/Instagram links point to each platform's homepage, not the client's actual profile — see CONTENT-TODO.md #7</span></p>
             </div>
           </div>
 
@@ -734,7 +821,7 @@
                 <textarea id="contact-message" name="message" required rows="5" class="py-3 px-4 bg-white/60 text-navy placeholder:text-muted-gray/70 text-xs font-semibold rounded-xl border border-gold/10 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold"></textarea>
               </div>
               <button type="submit" class="w-full sm:w-auto px-8 py-4 bg-navy text-white text-xs font-semibold tracking-widest uppercase rounded-xl hover:bg-gold hover:text-navy transition-all shadow-md">Send Inquiry</button>
-              <p class="mt-2"><span class="content-todo">This form currently has no backend wired up. The original stored submissions directly in Supabase with no email notification. See CONTENT-TODO.md #6 and the migration plan for the WordPress-side fix (WPForms/CF7 with email notifications).</span></p>
+              <p class="mt-3 text-xs font-sans text-charcoal/50">Submissions aren&rsquo;t wired to a backend yet in this preview &mdash; see CONTENT-TODO.md #6.</p>
             </form>
           </div>
         </div>
@@ -785,7 +872,6 @@
         </dl>
         <p class="font-body text-xs text-white/60 leading-relaxed mt-4">For bulk acquisitions, licensing requests, translation permissions, or educational rights, please contact <a href="mailto:rights@horizonhouse.co" class="hover:text-gold">rights@horizonhouse.co</a>.</p>
         <p class="mt-3"><a href="https://loufypublisher.com/" class="text-xs text-gold hover:underline">Loufy Publisher</a></p>
-        <p class="mt-2"><span class="content-todo text-[9px]">"Horizon House Editorial, Inc." vs. "Loufy Publisher" naming discrepancy — see CONTENT-TODO.md #9</span></p>
       </div>
     </div>
     <p class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 font-sans text-xs text-white/50">&copy; 2026 Dr. Tina McMechen. All rights reserved.</p>

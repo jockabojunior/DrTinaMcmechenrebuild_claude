@@ -117,15 +117,79 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var name = form.getAttribute("data-form");
+      // Dev-facing detail stays in the console; visitors see a normal, friendly
+      // confirmation instead. No backend is wired up yet in this static preview
+      // — see CONTENT-TODO.md #6 for the real WPForms/CF7 wiring plan.
       // eslint-disable-next-line no-console
-      console.info(
-        "[" + name + " form] No backend is connected in this static build yet. " +
-        "See CONTENT-TODO.md #6 — this becomes a WPForms/Contact Form 7 submission on WordPress."
-      );
+      console.info("[" + name + " form] placeholder submit — see CONTENT-TODO.md #6");
       var notice = document.createElement("p");
       notice.className = "mt-3 text-xs font-sans font-semibold text-navy bg-gold/10 border border-gold/30 rounded px-3 py-2";
-      notice.textContent = "This form isn't connected to anything yet in the static preview — see CONTENT-TODO.md.";
+      notice.textContent = name === "newsletter"
+        ? "Thanks for signing up! (Preview only — this isn't sending anywhere yet.)"
+        : "Thanks for reaching out! (Preview only — this isn't sending anywhere yet.)";
       form.appendChild(notice);
     });
   });
+
+  /* ---------- Modals (e.g. book "Learn More") ---------- */
+  document.querySelectorAll("[data-open-modal]").forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      var modal = document.getElementById(trigger.getAttribute("data-open-modal"));
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+      }
+    });
+  });
+  document.querySelectorAll("[data-close-modal]").forEach(function (closer) {
+    closer.addEventListener("click", function () {
+      var modal = closer.closest('[role="dialog"]');
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      }
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      document.querySelectorAll('[role="dialog"]:not(.hidden)').forEach(function (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      });
+    }
+  });
+
+  /* ---------- Testimonial carousel ---------- */
+  var carousel = document.querySelector("[data-carousel]");
+  if (carousel) {
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll(".testimonial-slide"));
+    var dotsWrap = document.querySelector("[data-carousel-dots]");
+    var dots = dotsWrap ? Array.prototype.slice.call(dotsWrap.querySelectorAll("[data-carousel-dot]")) : [];
+    var activeSlide = 0;
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle("hidden", i !== activeSlide);
+      });
+      dots.forEach(function (dot, i) {
+        var isActive = i === activeSlide;
+        dot.classList.toggle("w-8", isActive);
+        dot.classList.toggle("bg-gold", isActive);
+        dot.classList.toggle("w-1.5", !isActive);
+        dot.classList.toggle("bg-gold/30", !isActive);
+      });
+    }
+
+    var prevBtn = document.querySelector("[data-carousel-prev]");
+    var nextBtn = document.querySelector("[data-carousel-next]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { showSlide(activeSlide - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showSlide(activeSlide + 1); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { showSlide(i); });
+    });
+  }
 })();
