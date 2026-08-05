@@ -1,4 +1,4 @@
-# Dr. Tina McMechen — WordPress Theme (Milestone 1: Scaffold)
+# Dr. Tina McMechen — WordPress Theme (Milestones 1–4: Complete)
 
 This is the WordPress block theme half of the migration (Phase 2). It is
 built from the phase-1 static rebuild (`/index.html`, `/blog/*.html`,
@@ -21,13 +21,23 @@ content itself was recovered and where placeholders still stand.
   FAQ accordion, chapter flipbook, book modal, testimonial carousel), ported
   unchanged.
 - `assets/images/*` — the phase-1 image assets, ported unchanged.
-- `templates/index.html`, `parts/header.html`, `parts/footer.html` — the
-  minimum block templates required for WordPress to recognize this as a
-  valid, activatable block theme. **These are intentionally placeholder
-  markup** (a bare site title + WP nav block in the header, a copyright line
-  in the footer) — Milestone 2 replaces them with the real header (feather
-  logo, "About"/"Books" hover mega-menus, full nav) and footer (link columns,
-  social icons, inquiry channels) matching the static build exactly.
+- `parts/header.html`, `parts/footer.html` (Milestone 2) — the real header
+  (feather logo, "About"/"Books" hover mega-menus, full nav, mobile menu) and
+  footer (link columns, social icons, inquiry channels), ported verbatim
+  from the static build.
+- `templates/front-page.html` (Milestone 3) — the full single-page homepage:
+  every section from the static build (hero, about, books + "Learn More"
+  modal, why-this-book-matters, testimonial carousel, editions & specs,
+  chapter-preview flipbook, media, awards, blog teaser, newsletter, FAQ
+  accordion, contact) ported with zero copy changes.
+- `templates/single.html`, `templates/index.html` (Milestone 4) — the blog
+  post template and blog listing/archive template, built with real dynamic
+  WordPress blocks (post title, terms, featured image, excerpt, content,
+  query loop) rather than static markup, since these render actual post
+  content instead of one fixed page.
+- `import/blog-posts.xml` (Milestone 4) — a WordPress WXR file to import the
+  3 recovered blog articles as real posts. See "Importing the blog posts"
+  below.
 
 ## CSS extraction strategy (the Milestone 1 decision)
 
@@ -68,17 +78,75 @@ protect design fidelity, not an oversight. If a future phase wants to migrate
 off Tailwind, that is a separate, explicit project (re-deriving the design
 system as theme.json block styles) — not something this migration attempts.
 
-## Not yet in this milestone
+## Milestone 4: remaining pages, contact form, SEO, performance
 
-Header/footer real markup (Milestone 2), homepage template + Gutenberg
-content (Milestone 3), blog templates + contact form wiring + SEO/performance
-(Milestone 4). See the main migration plan for the full milestone list.
+**Contact + newsletter forms are now real** (CONTENT-TODO.md #6, resolved
+for the WordPress build — the phase-1 static repo is untouched and
+intentionally still has no backend, since that's a static site with nowhere
+to send email). Both forms submit via `fetch()` to
+`wp-admin/admin-ajax.php`, handled by `drtinamcmechen_handle_form_submit()`
+in `functions.php`, which emails the site owner with `wp_mail()`. No plugin,
+no API keys, no credentials handed to anyone. Default recipient is
+`tinamcmechen@gmail.com` (the address already published in the site's own
+Contact section) — override by defining `DRTINAMCMECHEN_CONTACT_EMAIL` in
+`wp-config.php` if a different inbox is wanted later. The exact same
+"Thanks for reaching out!" confirmation UX is preserved on success; on
+failure visitors see an honest message pointing to the direct email instead
+of a silent failure.
+
+One caveat worth flagging: `wp_mail()` depends on the host's mail
+configuration. Many hosts block PHP's default `mail()` function or send from
+it inconsistently, which is why lots of WP sites eventually add an SMTP
+plugin (WP Mail SMTP, FluentSMTP, etc.) pointed at a real mail provider. This
+wasn't set up here since it needs the client's actual hosting/email details —
+worth testing once this is live, and adding an SMTP plugin if messages don't
+arrive.
+
+**Newsletter signups** also route through the same handler for now — since
+there's no email marketing platform (Mailchimp, ConvertKit, etc.) chosen
+yet, a signup currently just emails Dr. Tina so she can add the person to a
+list herself. Swapping this for a real ESP integration is a good follow-up
+once a platform is picked — that's a business decision (which service, plan,
+API keys), not a code question, so it wasn't guessed at here.
+
+**Blog posts**: the 3 recovered articles import as real WordPress posts via
+`import/blog-posts.xml` (wp-admin → Tools → Import → WordPress → upload that
+file). Each imports with its real title, date, category, and excerpt, and
+the same "Full article coming soon" placeholder body already documented in
+CONTENT-TODO.md #10 — nothing invented. After import, set each post's
+featured image from Media Library (WordPress will try to auto-download them
+from the URL in the file; if the site isn't live yet at import time that
+step silently no-ops, so double-check it). The "X min read" label from the
+static build didn't come across — that was a fixed number typed into static
+HTML, not real data, and WordPress has no core block for it; add a reading-
+time plugin or custom field later if it matters enough to maintain.
+
+**SEO**: the exact meta description, Open Graph/Twitter tags, and JSON-LD
+(Book+Person schema on the homepage, Article schema on posts) that were
+hand-added to the static build's `<head>` are ported into `functions.php`
+via `wp_head` — same values, nothing new invented. `rel=canonical` isn't
+duplicated since WordPress core already outputs a correct one for every URL.
+All of this automatically backs off if Yoast, Rank Math, or All in One SEO is
+detected active, so installing one later won't create duplicate tags.
+
+**Performance**: the hero background image gets `fetchpriority="high"` and a
+`<link rel=preload>` (it's the largest-contentful-paint element on the
+homepage); every other image on the page gets explicit `width`/`height`
+(prevents layout shift while images load) and `loading="lazy"` (defers
+loading until near-visible). `main.css`/`main.js` were already
+minified/deferred as of Milestone 1.
 
 ## Installing this build for testing
 
 Zip the `drtinamcmechen/` folder itself (so `style.css` is at the zip root
 alongside `theme.json`, not nested one level deeper), then in wp-admin:
-Appearance → Themes → Add New Theme → Upload Theme. After activating, go to
-Appearance → Editor and confirm the homepage renders (placeholder header/
-footer + an empty post list is expected at this milestone — there's no real
-content wired in yet, that's Milestone 3).
+Appearance → Themes → Add New Theme → Upload Theme. After activating:
+
+1. Go to Appearance → Editor and confirm the homepage renders.
+2. Tools → Import → WordPress → upload `import/blog-posts.xml` to get the 3
+   blog posts.
+3. Settings → Reading: point "Posts page" at a page using the blog listing,
+   or just confirm permalinks resolve to `/blog/` as expected for your host.
+4. Test both forms (contact + newsletter) end to end and confirm the email
+   arrives — see the `wp_mail()` caveat above if it doesn't.
+5. Set each imported post's featured image if it didn't auto-download.

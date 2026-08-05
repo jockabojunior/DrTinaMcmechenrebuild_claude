@@ -1,31 +1,68 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group">
-	<!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","contentSize":"1152px"},"style":{"spacing":{"padding":{"top":"3rem","bottom":"5rem"}}}} -->
+<main class="wp-block-group" style="padding-top:3rem;padding-bottom:5rem">
+
+	<!-- wp:group {"style":{"spacing":{"margin":{"bottom":"3rem"}}}} -->
+	<div class="wp-block-group" style="margin-bottom:3rem">
+		<!-- wp:paragraph {"fontFamily":"sans","textColor":"gold","style":{"typography":{"fontSize":"0.8rem","textTransform":"uppercase","letterSpacing":"0.15em"}}} -->
+		<p class="has-gold-color has-text-color has-sans-font-family" style="letter-spacing:0.15em;font-size:0.8rem;text-transform:uppercase">Insights &amp; Advocacy</p>
+		<!-- /wp:paragraph -->
+
+		<!-- wp:heading {"level":1,"fontFamily":"serif","textColor":"navy","style":{"typography":{"fontWeight":"500","lineHeight":"1.1"}}} -->
+		<h1 class="wp-block-heading has-navy-color has-text-color has-serif-font-family" style="font-weight:500;line-height:1.1">The Caregiver's Registry</h1>
+		<!-- /wp:heading -->
+
+		<!-- wp:paragraph {"fontFamily":"sans","textColor":"charcoal","style":{"typography":{"fontSize":"0.875rem"},"spacing":{"margin":{"top":"0.75rem"}},"elements":{"link":{}}}} -->
+		<p class="has-charcoal-color has-text-color has-sans-font-family" style="margin-top:0.75rem;font-size:0.875rem">Explore Dr. Tina's latest essays on deconstructing eldercare stress, psychological tools, and navigating shifting family dynamics.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:query {"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"grid","columnCount":3}} -->
 	<div class="wp-block-query">
-		<!-- wp:post-template -->
-			<!-- wp:post-title {"isLink":true} /-->
-			<!-- wp:post-excerpt /-->
+		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+
+			<!-- wp:post-featured-image {"style":{"border":{"radius":"1rem"}},"height":"192px"} /-->
+
+			<!-- wp:post-terms {"term":"category","fontFamily":"sans","style":{"typography":{"fontSize":"0.65rem","textTransform":"uppercase","letterSpacing":"0.12em"},"spacing":{"margin":{"top":"0.75rem"}}}} /-->
+
+			<!-- wp:post-date {"fontFamily":"sans","textColor":"muted-gray","style":{"typography":{"fontSize":"0.65rem","textTransform":"uppercase","letterSpacing":"0.12em"},"spacing":{"margin":{"top":"0.5rem"}}}} /-->
+
+			<!-- wp:post-title {"level":3,"isLink":true,"fontFamily":"serif","textColor":"navy","style":{"typography":{"fontWeight":"700"},"spacing":{"margin":{"top":"0.5rem","bottom":"0.5rem"}}}} /-->
+
+			<!-- wp:post-excerpt {"fontFamily":"sans","textColor":"charcoal","excerptLength":30,"style":{"typography":{"fontSize":"0.875rem"}}} /-->
+
+			<!-- wp:read-more {"content":"Read Article","fontFamily":"sans","style":{"typography":{"fontSize":"0.7rem","textTransform":"uppercase","letterSpacing":"0.12em"},"spacing":{"margin":{"top":"1rem"}}}} /-->
+
 		<!-- /wp:post-template -->
 
-		<!-- wp:query-pagination -->
+		<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"3rem"}}}} -->
 			<!-- wp:query-pagination-previous /-->
 			<!-- wp:query-pagination-numbers /-->
 			<!-- wp:query-pagination-next /-->
 		<!-- /wp:query-pagination -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>No posts yet — import the recovered articles via import/blog-posts.xml (Tools &gt; Import &gt; WordPress) or add new ones from the editor.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
 	</div>
 	<!-- /wp:query -->
+
 </main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
 
 <!--
-	MILESTONE 1 PLACEHOLDER — the required fallback template for a valid
-	block theme. This is WordPress's generic "index" template, used for the
-	blog listing and as the catch-all fallback. Milestone 3 adds
-	templates/front-page.html (the real single-page homepage rebuild) and
-	Milestone 4 adds templates/single.html for blog posts and any other
-	page-specific templates needed.
+	MILESTONE 4: this is WordPress's fallback/archive template — it now
+	matches the phase-1 static /blog/index.html design (same eyebrow/title/
+	subtitle, same 3-column card grid with featured image, category badge,
+	date, title, excerpt, "Read Article" link) using real core query blocks
+	instead of the Milestone 1 placeholder query loop. Renders the blog
+	listing at /blog/ (or wherever Settings > Reading points the posts page)
+	and doubles as the generic archive/search fallback per the WP template
+	hierarchy.
 -->

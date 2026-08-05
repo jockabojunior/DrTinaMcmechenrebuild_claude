@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	WordPress eXtended RSS (WXR) import file — Milestone 4, "Remaining pages."
+
+	Imports the 3 recovered blog articles as real WordPress posts (title,
+	date, category, excerpt, and the same "Full article coming soon" body
+	placeholder already documented in CONTENT-TODO.md #10 — no invented copy).
+
+	How to use: wp-admin → Tools → Import → WordPress → upload this file.
+	WordPress will offer to download each post's featured image from the URL
+	referenced below; if the site isn't live yet at import time, that step
+	will just be skipped silently — set each post's featured image manually
+	from Media Library afterward (the same 3 images are already in
+	assets/images/ and get uploaded to the Media Library automatically the
+	first time you use them in the editor, or you can upload them ahead of
+	time). Slugs match the original static filenames exactly so old links
+	and any external backlinks keep working once WordPress permalinks are
+	set to /blog/%postname%/ (or similar) rather than default query-string URLs.
+-->
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+	<title>Dr. Tina McMechen — The Caregiver's Registry (import)</title>
+	<link>https://drtinamcmechen.com</link>
+	<description>Blog post import for the WordPress migration, Milestone 4</description>
+	<pubDate>Wed, 05 Aug 2026 00:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://drtinamcmechen.com</wp:base_site_url>
+	<wp:base_blog_url>https://drtinamcmechen.com</wp:base_blog_url>
+
+	<wp:author>
+		<wp:author_id>1</wp:author_id>
+		<wp:author_login><![CDATA[tina]]></wp:author_login>
+		<wp:author_email><![CDATA[tinamcmechen@gmail.com]]></wp:author_email>
+		<wp:author_display_name><![CDATA[Dr. Tina McMechen]]></wp:author_display_name>
+		<wp:author_first_name><![CDATA[Tina]]></wp:author_first_name>
+		<wp:author_last_name><![CDATA[McMechen]]></wp:author_last_name>
+	</wp:author>
+
+	<generator>drtinamcmechen-wp-migration</generator>
+
+	<item>
+		<title>5 Crucial Legal Documents to Locate Before Your Parents Need Help</title>
+		<link>https://drtinamcmechen.com/blog/5-crucial-legal-documents-to-locate/</link>
+		<pubDate>Thu, 02 Jul 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[tina]]></dc:creator>
+		<guid isPermaLink="false">https://drtinamcmechen.com/?post_type=post&#38;p=1001</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p class="font-serif text-lg md:text-xl text-charcoal/90 leading-relaxed italic">Waiting for a medical crisis to locate Power of Attorney or Advance Directives is the most common mistake. Here is exactly what you need, how to find it, and how to start the conversation gently.</p>
+<p class="prose-placeholder text-charcoal/60 italic">Full article coming soon &#8212; check back shortly for the complete piece from Dr. Tina.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Waiting for a medical crisis to locate Power of Attorney or Advance Directives is the most common mistake. Here is exactly what you need, how to find it, and how to start the conversation gently.]]></excerpt:encoded>
+		<wp:post_id>1001</wp:post_id>
+		<wp:post_date><![CDATA[2026-07-02 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-07-02 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[5-crucial-legal-documents-to-locate]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="practical-caregiving"><![CDATA[Practical Caregiving]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_drtinamcmechen_migration_image]]></wp:meta_key>
+			<wp:meta_value><![CDATA[blog-legal-documents.jpeg]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>The 'Good Daughter' Trap: Overcoming the Myth of Perfect Caregiving</title>
+		<link>https://drtinamcmechen.com/blog/good-daughter-trap/</link>
+		<pubDate>Thu, 18 Jun 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[tina]]></dc:creator>
+		<guid isPermaLink="false">https://drtinamcmechen.com/?post_type=post&#38;p=1002</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p class="font-serif text-lg md:text-xl text-charcoal/90 leading-relaxed italic">Society feeds us an idealized portrait of selfless daughterhood. But trying to be a perfect caregiver is a fast track to emotional bankruptcy. Let's look at why setting realistic boundaries makes you a better advocate.</p>
+<p class="prose-placeholder text-charcoal/60 italic">Full article coming soon &#8212; check back shortly for the complete piece from Dr. Tina.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Society feeds us an idealized portrait of selfless daughterhood. But trying to be a perfect caregiver is a fast track to emotional bankruptcy. Let's look at why setting realistic boundaries makes you a better advocate.]]></excerpt:encoded>
+		<wp:post_id>1002</wp:post_id>
+		<wp:post_date><![CDATA[2026-06-18 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-06-18 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[good-daughter-trap]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="mindset-guilt"><![CDATA[Mindset & Guilt]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_drtinamcmechen_migration_image]]></wp:meta_key>
+			<wp:meta_value><![CDATA[media-tv-marriage-eldercare.jpeg]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title>How to Involve Siblings in Caregiving (Without Starting a Family War)</title>
+		<link>https://drtinamcmechen.com/blog/involve-siblings-in-caregiving/</link>
+		<pubDate>Fri, 29 May 2026 12:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[tina]]></dc:creator>
+		<guid isPermaLink="false">https://drtinamcmechen.com/?post_type=post&#38;p=1003</guid>
+		<description></description>
+		<content:encoded><![CDATA[<p class="font-serif text-lg md:text-xl text-charcoal/90 leading-relaxed italic">Caregiving often triggers old childhood dynamics and creates bitter resentments. Learn the business-style meeting approach to dividing labor, communicating financial expectations, and resolving deep sibling friction.</p>
+<p class="prose-placeholder text-charcoal/60 italic">Full article coming soon &#8212; check back shortly for the complete piece from Dr. Tina.</p>]]></content:encoded>
+		<excerpt:encoded><![CDATA[Caregiving often triggers old childhood dynamics and creates bitter resentments. Learn the business-style meeting approach to dividing labor, communicating financial expectations, and resolving deep sibling friction.]]></excerpt:encoded>
+		<wp:post_id>1003</wp:post_id>
+		<wp:post_date><![CDATA[2026-05-29 12:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-05-29 12:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[involve-siblings-in-caregiving]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[post]]></wp:post_type>
+		<wp:post_password><![CDATA[]]></wp:post_password>
+		<wp:is_sticky>0</wp:is_sticky>
+		<category domain="category" nicename="family-dynamics"><![CDATA[Family Dynamics]]></category>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[_drtinamcmechen_migration_image]]></wp:meta_key>
+			<wp:meta_value><![CDATA[blog-sibling-caregiving.jpeg]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+</channel>
+</rss>

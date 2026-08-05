@@ -1,0 +1,49 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained","contentSize":"768px"},"style":{"spacing":{"padding":{"top":"3rem","bottom":"5rem"}}}} -->
+<main id="main" class="wp-block-group" style="padding-top:3rem;padding-bottom:5rem">
+
+	<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.75rem","textTransform":"uppercase","letterSpacing":"0.15em"},"spacing":{"margin":{"bottom":"1.5rem"}}},"fontFamily":"sans"} -->
+	<p class="has-sans-font-family" style="letter-spacing:0.15em;margin-bottom:1.5rem;font-size:0.75rem;text-transform:uppercase"><a href="/blog/">&larr; The Caregiver's Registry</a></p>
+	<!-- /wp:paragraph -->
+
+	<!-- wp:post-terms {"term":"category","fontFamily":"sans","style":{"typography":{"fontSize":"0.7rem","textTransform":"uppercase","letterSpacing":"0.15em"},"spacing":{"margin":{"bottom":"1rem"}}}} /-->
+
+	<!-- wp:post-title {"level":1,"fontFamily":"serif","style":{"typography":{"fontWeight":"700","lineHeight":"1.15"},"spacing":{"margin":{"bottom":"1rem"}}},"textColor":"navy"} /-->
+
+	<!-- wp:group {"layout":{"type":"flex"},"style":{"spacing":{"margin":{"bottom":"2rem"}}},"fontFamily":"sans","textColor":"muted-gray"} -->
+	<div class="wp-block-group has-muted-gray-color has-text-color has-sans-font-family" style="margin-bottom:2rem">
+		<!-- wp:post-author-name {"style":{"typography":{"fontSize":"0.75rem","textTransform":"uppercase","letterSpacing":"0.1em"}}} /-->
+		<!-- wp:post-date {"style":{"typography":{"fontSize":"0.75rem","textTransform":"uppercase","letterSpacing":"0.1em"}}} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:post-featured-image {"style":{"border":{"radius":"1rem"}},"className":"mb-8"} /-->
+
+	<!-- wp:post-excerpt {"fontFamily":"serif","style":{"typography":{"fontStyle":"italic","fontSize":"1.25rem","lineHeight":"1.6"},"spacing":{"margin":{"bottom":"2rem"}}},"textColor":"charcoal"} /-->
+
+	<!-- wp:post-content /-->
+
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
+
+<!--
+	MILESTONE 4: single blog-post template, using real core dynamic blocks
+	(wp:post-title, wp:post-terms, wp:post-featured-image, wp:post-excerpt,
+	wp:post-content) rather than static wp:html — unlike the homepage, this
+	template renders whatever's actually in the post, so it needs to be
+	editable per-post in the block editor. Import the 3 recovered articles
+	via import/blog-posts.xml (Tools > Import > WordPress) to see this
+	populated with real content; each currently imports with the same
+	"Full article coming soon" placeholder body already documented in
+	CONTENT-TODO.md #10 — replace with real copy in the editor whenever
+	Dr. Tina supplies it, same as the phase-1 static pages.
+
+	Not ported: the static build's "X min read" reading-time label — that
+	was a fixed number typed into the static HTML, not real post data, and
+	WordPress has no core block for it. If it matters, easiest options are a
+	reading-time plugin or a custom post-meta field; flagging here rather
+	than inventing a number that would just go stale.
+-->

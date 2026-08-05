@@ -113,26 +113,76 @@
   }
 
   /* ---------- Forms ----------
-     No backend is wired up in this static build. The original site posted
-     directly to Supabase with no email notification (see CONTENT-TODO.md #6
-     and the migration assessment). On WordPress this becomes WPForms/CF7
-     with real notifications — for now, submissions are intercepted so the
-     static site doesn't silently send data nowhere or throw a 404. */
+     WordPress backend (Milestone 4): submits via fetch() to
+     wp-admin/admin-ajax.php, handled by drtinamcmechen_handle_form_submit()
+     in functions.php, which emails the site owner with wp_mail() — no
+     plugin, no client credentials. window.drtinamcmechenForms is localized
+     by functions.php (drtinamcmechen_assets()) with the AJAX URL + nonce; if
+     that's missing (e.g. this file loaded outside WordPress, like the
+     static-preview harness), submissions fall back to the old
+     preview-only message instead of silently failing a fetch to nowhere. */
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var name = form.getAttribute("data-form");
-      // Dev-facing detail stays in the console; visitors see a normal, friendly
-      // confirmation instead. No backend is wired up yet in this static preview
-      // — see CONTENT-TODO.md #6 for the real WPForms/CF7 wiring plan.
-      // eslint-disable-next-line no-console
-      console.info("[" + name + " form] placeholder submit — see CONTENT-TODO.md #6");
-      var notice = document.createElement("p");
-      notice.className = "mt-3 text-xs font-sans font-semibold text-navy bg-gold/10 border border-gold/30 rounded px-3 py-2";
-      notice.textContent = name === "newsletter"
-        ? "Thanks for signing up! (Preview only — this isn't sending anywhere yet.)"
-        : "Thanks for reaching out! (Preview only — this isn't sending anywhere yet.)";
-      form.appendChild(notice);
+      var submitBtn = form.querySelector('[type="submit"]');
+
+      function showNotice(text, isError) {
+        var existing = form.querySelector("[data-form-notice]");
+        if (existing) existing.remove();
+        var notice = document.createElement("p");
+        notice.setAttribute("data-form-notice", "1");
+        notice.className = "mt-3 text-xs font-sans font-semibold rounded px-3 py-2 border " +
+          (isError ? "text-navy bg-white border-gold/40" : "text-navy bg-gold/10 border-gold/30");
+        notice.textContent = text;
+        form.appendChild(notice);
+      }
+
+      var forms = window.drtinamcmechenForms;
+      if (!forms || !forms.ajaxUrl) {
+        // No WordPress context available — same placeholder behavior as before.
+        showNotice(
+          name === "newsletter"
+            ? "Thanks for signing up! (Preview only — this isn't sending anywhere yet.)"
+            : "Thanks for reaching out! (Preview only — this isn't sending anywhere yet.)",
+          false
+        );
+        return;
+      }
+
+      var data = new FormData(form);
+      data.append("action", "drtinamcmechen_form_submit");
+      data.append("form_type", name);
+      data.append("nonce", forms.nonce);
+
+      if (submitBtn) submitBtn.disabled = true;
+
+      fetch(forms.ajaxUrl, { method: "POST", body: data, credentials: "same-origin" })
+        .then(function (res) { return res.json(); })
+        .then(function (json) {
+          if (json && json.success) {
+            showNotice(
+              name === "newsletter" ? "Thanks for signing up!" : "Thanks for reaching out! We'll be in touch soon.",
+              false
+            );
+            form.reset();
+          } else {
+            var msg = (json && json.data && json.data.message) || "Something went wrong.";
+            showNotice(
+              msg + " Please email tinamcmechen@gmail.com directly in the meantime.",
+              true
+            );
+          }
+        })
+        .catch(function () {
+          showNotice(
+            "Something went wrong sending this. Please email tinamcmechen@gmail.com directly in the meantime.",
+            true
+          );
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   });
 
