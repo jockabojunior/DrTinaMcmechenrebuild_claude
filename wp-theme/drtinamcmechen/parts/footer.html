@@ -1,17 +1,56 @@
-<!-- wp:group {"tagName":"footer","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"},"style":{"spacing":{"padding":{"top":"3rem","bottom":"2rem","left":"1.5rem","right":"1.5rem"}}},"backgroundColor":"navy","textColor":"white","className":"site-footer"} -->
-<footer class="wp-block-group site-footer has-white-color has-navy-background-color has-text-color has-background" style="padding-top:3rem;padding-right:1.5rem;padding-bottom:2rem;padding-left:1.5rem">
-	<!-- wp:paragraph {"fontSize":"small"} -->
-	<p class="has-small-font-size">&copy; 2026 Dr. Tina McMechen. All rights reserved.</p>
-	<!-- /wp:paragraph -->
+<!-- wp:html -->
+<footer class="bg-navy text-white pt-16 pb-8 px-6 md:px-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+    <div class="space-y-3">
+      <p class="font-serif text-lg font-bold">Dr. Tina McMechen</p>
+      <p class="font-sans text-xs text-gold/80 uppercase tracking-widest">Author &bull; Speaker &bull; Advocate</p>
+      <p class="font-body text-sm text-white/70 leading-relaxed">Providing dual-generation caregivers with clinical wisdom, physical strategies, and emotional permission to survive and thrive.</p>
+      <p class="font-sans text-[10px] text-gold uppercase tracking-widest font-bold pt-2">Gold Nautilus Book Winner 2026</p>
+    </div>
 
-	<!-- wp:navigation {"overlayMenu":"never","layout":{"type":"flex","justifyContent":"right"}} /-->
+    <div>
+      <h4 class="font-serif text-lg font-bold text-gold tracking-wider mb-4">Explore</h4>
+      <ul class="space-y-2 font-sans text-sm text-white/80">
+        <li><a href="/#home" class="hover:text-gold">Introduction</a></li>
+        <li><a href="/#about" class="hover:text-gold">About Dr. Tina</a></li>
+        <li><a href="/#books" class="hover:text-gold">The Survival Book</a></li>
+        <li><a href="/#reviews" class="hover:text-gold">Reader Acclaim</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-serif text-lg font-bold text-gold tracking-wider mb-4">Resources</h4>
+      <ul class="space-y-2 font-sans text-sm text-white/80">
+        <li><a href="/#preview" class="hover:text-gold">Sample Excerpts</a></li>
+        <li><a href="/#media" class="hover:text-gold">Featured Spotlight</a></li>
+        <li><a href="/blog/" class="hover:text-gold">The Registry Blog</a></li>
+        <li><a href="/#contact" class="hover:text-gold">Speaking Contact</a></li>
+        <!-- The original footer also links to an "Admin Panel." Deliberately omitted here —
+             see CONTENT-TODO.md #8 regarding the custom CMS this site currently relies on;
+             content editing moves to native WordPress editing per the migration plan. -->
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-serif text-lg font-bold text-gold tracking-wider mb-4">Publishing Info</h4>
+      <dl class="space-y-2 font-sans text-sm text-white/80">
+        <div><dt class="inline text-white/50">Publisher: </dt><dd class="inline">Horizon House Editorial, Inc.</dd></div>
+        <div><dt class="inline text-white/50">Editions: </dt><dd class="inline">Paperback, Hardcover, Kindle, Audiobook</dd></div>
+        <div><dt class="inline text-white/50">Paperback ISBN: </dt><dd class="inline">978-1-5382-9402-1</dd></div>
+      </dl>
+      <p class="font-body text-xs text-white/60 leading-relaxed mt-4">For bulk acquisitions, licensing requests, translation permissions, or educational rights, please contact <a href="mailto:rights@horizonhouse.co" class="hover:text-gold">rights@horizonhouse.co</a>.</p>
+      <p class="mt-3"><a href="https://loufypublisher.com/" class="text-xs text-gold hover:underline">Loufy Publisher</a></p>
+    </div>
+  </div>
+  <p class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 font-sans text-xs text-white/50">&copy; 2026 Dr. Tina McMechen. All rights reserved.</p>
 </footer>
-<!-- /wp:group -->
+<!-- /wp:html -->
 
 <!--
-	MILESTONE 1 PLACEHOLDER — replaced in Milestone 2 with the real footer
-	(link columns, social icons, inquiry channels, legal text) matching the
-	phase-1 static build (see /root/repo/index.html footer markup, line ~834).
-	This stub only exists so the theme is a valid, activatable block theme
-	for Milestone 1 validation.
+	Ported verbatim from the phase-1 static build (index.html footer, line
+	~834), with in-page anchors switched to the "/#..." pattern (same one
+	already used by /blog/*.html) so this template part works from any page.
+	Publisher-naming inconsistency ("Horizon House Editorial, Inc." vs.
+	"Loufy Publisher") is CONTENT-TODO.md item 9 — left as-is per Steveo's
+	instruction, not re-litigated here.
 -->

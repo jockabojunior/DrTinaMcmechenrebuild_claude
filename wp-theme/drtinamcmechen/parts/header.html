@@ -1,16 +1,89 @@
-<!-- wp:group {"tagName":"header","layout":{"type":"flex","justifyContent":"space-between"},"style":{"spacing":{"padding":{"top":"1rem","bottom":"1rem","left":"1.5rem","right":"1.5rem"}}},"backgroundColor":"beige","className":"site-header"} -->
-<header class="wp-block-group site-header has-beige-background-color has-background" style="padding-top:1rem;padding-right:1.5rem;padding-bottom:1rem;padding-left:1.5rem">
-	<!-- wp:site-title {"style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.18em"}},"fontFamily":"serif"} /-->
+<!-- wp:html -->
+<header class="sticky top-0 z-50 py-4 px-6 md:px-12 bg-beige/95 backdrop-blur-sm border-b border-gold/10">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 text-left group">
+      <svg class="w-8 h-8 md:w-10 md:h-10 text-gold transition-transform group-hover:scale-105 duration-300" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M30 95C42.5 90 55 75 62.5 55C66.25 45 68.75 32.5 70 20C55 25 42.5 37.5 35 55C30 67.5 28.75 82.5 30 95Z" fill="url(#feather-gold)"></path>
+        <path d="M30 95C33.75 91.25 40 85 45 77.5C50 70 52.5 62.5 53.75 55" stroke="#FAF8F5" stroke-width="1.5" stroke-linecap="round"></path>
+        <path d="M30 95C37.5 87.5 47.5 75 52.5 60C55 52.5 56.25 42.5 56.25 32.5C47.5 37.5 40 45 35 55C31.25 62.5 30 72.5 30 95Z" fill="url(#feather-gold-dark)" opacity="0.85"></path>
+        <path d="M30 95C35 95 62.5 95 85 72.5C92.5 65 96.25 55 97.5 45C85 47.5 72.5 52.5 62.5 60C52.5 67.5 42.5 77.5 30 95Z" fill="url(#feather-gold-light)" opacity="0.5"></path>
+        <path d="M26 100C28.5 97.5 32.5 92.5 35 85" stroke="#C5A880" stroke-width="2" stroke-linecap="round"></path>
+        <defs>
+          <linearGradient id="feather-gold" x1="30" y1="95" x2="70" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#9C7E55"></stop><stop offset="50%" stop-color="#C5A880"></stop><stop offset="100%" stop-color="#E2C9A1"></stop></linearGradient>
+          <linearGradient id="feather-gold-dark" x1="30" y1="95" x2="56" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7C6035"></stop><stop offset="100%" stop-color="#C5A880"></stop></linearGradient>
+          <linearGradient id="feather-gold-light" x1="30" y1="95" x2="97" y2="45" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#C5A880"></stop><stop offset="100%" stop-color="#F5E6CE"></stop></linearGradient>
+        </defs>
+      </svg>
+      <span class="flex flex-col">
+        <span class="font-serif text-base md:text-lg tracking-[0.18em] text-navy font-bold leading-none uppercase">Tina McMechen</span>
+        <span class="font-sans text-[8px] md:text-[9px] tracking-[0.25em] text-gold font-bold uppercase mt-1">Author &amp; Clinician</span>
+      </span>
+    </a>
 
-	<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","setCascadingProperties":true,"justifyContent":"right"}} /-->
+    <nav class="hidden lg:flex items-center space-x-8 xl:space-x-10 text-charcoal font-sans text-xs font-bold tracking-widest uppercase" aria-label="Primary">
+      <a href="/#home" class="hover:text-gold transition-colors py-2">Home</a>
+
+      <div class="relative group py-2">
+        <button type="button" class="flex items-center gap-1 hover:text-gold transition-colors uppercase tracking-widest font-bold" aria-haspopup="true" aria-expanded="false">
+          <span>About</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:rotate-180 transition-transform duration-300 text-gold" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="absolute top-full left-0 mt-1 w-48 bg-white border border-beige rounded-md shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+          <a href="/#about" class="block w-full text-left px-4 py-2 text-[10px] font-sans font-bold text-navy hover:bg-[#FAF8F5] hover:text-gold uppercase tracking-wider">Biography</a>
+          <a href="/#awards" class="block w-full text-left px-4 py-2 text-[10px] font-sans font-bold text-navy hover:bg-[#FAF8F5] hover:text-gold uppercase tracking-wider">Honors &amp; Gallery</a>
+        </div>
+      </div>
+
+      <div class="relative group py-2">
+        <button type="button" class="flex items-center gap-1 hover:text-gold transition-colors uppercase tracking-widest font-bold" aria-haspopup="true" aria-expanded="false">
+          <span>Books</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-70 group-hover:rotate-180 transition-transform duration-300 text-gold" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </button>
+        <div class="absolute top-full left-0 mt-1 w-64 bg-white border border-beige rounded-md shadow-lg py-2.5 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+          <a href="/#books" class="w-full text-left px-4 py-2 text-[10px] font-sans text-navy hover:bg-[#FAF8F5] hover:text-gold uppercase tracking-wider flex items-center gap-1.5 border-b border-gray-100">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gold" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            <span>Browse Catalog</span>
+          </a>
+          <a href="/#book-details" class="block w-full text-left px-4 py-2.5 text-[10px] font-sans text-navy hover:bg-[#FAF8F5] hover:text-gold uppercase tracking-wider">A Survival Guide</a>
+        </div>
+      </div>
+
+      <!-- ASSUMPTION: the original nav includes "Events" and "Resources" items with no matching section id
+           recoverable from the captured snapshot. Mapped here to the closest existing sections (Media for
+           speaking/events, Newsletter for downloadable resources) — confirm with the client whether these
+           should instead be their own dedicated sections/pages. See CONTENT-TODO.md item 8. -->
+      <a href="/#media" class="hover:text-gold transition-colors py-2">Events</a>
+      <a href="/blog/" class="hover:text-gold transition-colors py-2">Blog</a>
+      <a href="/#newsletter" class="hover:text-gold transition-colors py-2">Resources</a>
+      <a href="/#contact" class="hover:text-gold transition-colors py-2">Get in Touch</a>
+    </nav>
+
+    <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2 text-navy" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="hidden lg:hidden flex-col mt-4 space-y-1 font-sans text-sm font-bold uppercase tracking-widest text-navy" aria-label="Mobile">
+    <a href="/#home" class="block px-2 py-3 border-b border-gold/10">Home</a>
+    <a href="/#about" class="block px-2 py-3 border-b border-gold/10">Biography</a>
+    <a href="/#awards" class="block px-2 py-3 border-b border-gold/10">Honors &amp; Gallery</a>
+    <a href="/#books" class="block px-2 py-3 border-b border-gold/10">Browse Catalog</a>
+    <a href="/#book-details" class="block px-2 py-3 border-b border-gold/10">A Survival Guide</a>
+    <a href="/#media" class="block px-2 py-3 border-b border-gold/10">Events</a>
+    <a href="/blog/" class="block px-2 py-3 border-b border-gold/10">Blog</a>
+    <a href="/#newsletter" class="block px-2 py-3 border-b border-gold/10">Resources</a>
+    <a href="/#contact" class="block px-2 py-3">Get in Touch</a>
+  </nav>
 </header>
-<!-- /wp:group -->
+<!-- /wp:html -->
 
 <!--
-	MILESTONE 1 PLACEHOLDER — replaced in Milestone 2 with the real header:
-	feather-logo mark, "About"/"Books" hover mega-menus, and the
-	Home/About/Books/Events/Blog/Resources/Get in Touch nav matching the
-	phase-1 static build (see /root/repo/index.html header markup).
-	This stub only exists so the theme is a valid, activatable block theme
-	for Milestone 1 validation.
+	Ported verbatim from the phase-1 static build (index.html header, and the
+	matching "/#..." link pattern already used in every /blog/*.html page) so
+	this one template part works correctly whether it's rendered on the
+	homepage or a subpage. Desktop mega-menus (About/Books) are pure
+	CSS :hover/:focus-within — no JS needed. The mobile menu toggle is wired
+	in assets/js/main.js via #mobile-menu-toggle / #mobile-menu, unchanged
+	from phase 1. "Events"/"Resources" mapping is the same open item as
+	CONTENT-TODO.md item 8 — not re-litigated here.
 -->
